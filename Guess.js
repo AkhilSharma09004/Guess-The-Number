@@ -1,26 +1,45 @@
-//                        Guess The Number
+let randomNumber = Math.floor(Math.random() * 100) + 1;
+let attempts = 0;
 
-let number = Math.floor(Math.random() * 100) + 1;
+const input = document.getElementById("guessInput");
+const message = document.getElementById("message");
+const attemptText = document.getElementById("attempts");
+const checkBtn = document.getElementById("checkBtn");
+const restartBtn = document.getElementById("restartBtn");
 
-let guessNumber;
-let chance = 0;
+checkBtn.addEventListener("click", function () {
 
-do {
-    guessNumber = Number(prompt("Enter your guess (1-100):"));
-    chance++;
+    const guess = Number(input.value);
 
-    if (guessNumber > number) {
-        console.log("Too High!");
-    } 
-    else if (guessNumber < number) {
-        console.log("Too Low!");
+    if (guess < 1 || guess > 100) {
+        message.textContent = "Enter a number between 1 and 100";
+        return;
     }
 
-} while (guessNumber !== number);
+    attempts++;
+    attemptText.textContent = attempts;
 
-let score = Math.max(0, 100 - chance);
+    if (guess > randomNumber) {
+        message.textContent = "📈 Too High";
+    }
+    else if (guess < randomNumber) {
+        message.textContent = "📉 Too Low";
+    }
+    else {
+        message.textContent = `🎉 Correct! You guessed it in ${attempts} attempts.`;
+        checkBtn.disabled = true;
+    }
 
-console.log("🎉 Congratulations!");
-console.log("Correct Number: " + number);
-console.log("Total Attempts: " + chance);
-console.log("Your Score: " + score);
+    input.value = "";
+    input.focus();
+});
+
+restartBtn.addEventListener("click", function () {
+    randomNumber = Math.floor(Math.random() * 100) + 1;
+    attempts = 0;
+    attemptText.textContent = 0;
+    message.textContent = "";
+    input.value = "";
+    checkBtn.disabled = false;
+    input.focus();
+});
